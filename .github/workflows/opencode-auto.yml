@@ -9,6 +9,12 @@ on:
   issues:
     types: [opened, labeled]
 
+# กันรันซ้ำ: ตอนสร้าง issue พร้อมติดป้าย GitHub ส่ง 2 event พร้อมกัน (opened + labeled)
+# ให้รันเฉพาะตัวหลังสุดเสมอ
+concurrency:
+  group: opencode-auto-${{ github.event.issue.number }}
+  cancel-in-progress: true
+
 jobs:
   opencode:
     if: contains(github.event.issue.labels.*.name, 'ai-task')
