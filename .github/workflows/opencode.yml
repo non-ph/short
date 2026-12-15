@@ -14,6 +14,10 @@ on:
     types: [created]
   workflow_dispatch:
     inputs:
+      model:
+        description: 'โมเดลที่ใช้ (ค่าว่าง = ตัวค่าเริ่มต้นในไฟล์นี้)'
+        required: false
+        default: ''
       prompt:
         description: 'คำสั่งที่ต้องการให้ OpenCode ทำ'
         required: true
@@ -25,6 +29,9 @@ jobs:
       github.event_name == 'workflow_dispatch' ||
       contains(github.event.comment.body, '/opencode') ||
       contains(github.event.comment.body, '/oc')
+    # ทางเลือกโมเดลฟรี: openrouter/z-ai/glm-5.3:free (ค่าเริ่มต้น),
+    # openrouter/nvidia/nemotron-3.5-lightning:free, openrouter/meta/muse-ember-1.1:free
+    # เปลี่ยนได้ทุกครั้งที่กด Run workflow ผ่านช่อง "model"
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -45,6 +52,6 @@ jobs:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
-          model: openrouter/z-ai/glm-5.3:free
+          model: ${{ inputs.model || 'openrouter/z-ai/glm-5.3:free' }}
           use_github_token: true
           prompt: ${{ github.event.inputs.prompt }}
