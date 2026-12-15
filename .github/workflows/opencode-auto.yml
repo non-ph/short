@@ -1,0 +1,42 @@
+name: opencode-auto
+
+# สร้าง Issue ใหม่แล้วติดป้าย "ai-task" -> OpenCode เริ่มทำงานให้ทันที
+# ไม่ต้องเมนต์สั่ง เหมาะกับการสั่งงานผ่านแอป GitHub บนมือถือ
+#
+# ตัวอย่าง: ตั้งชื่อ Issue ว่า "เพิ่มระบบ log การเข้าใช้" + ติดป้าย ai-task -> จบ
+
+on:
+  issues:
+    types: [opened, labeled]
+
+jobs:
+  opencode:
+    if: contains(github.event.issue.labels.*.name, 'ai-task')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Configure git user
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - name: Run OpenCode
+        uses: anomalyco/opencode/github@latest
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          model: openrouter/nvidia/nemotron-3.5-lightning:free
+          use_github_token: true
+          prompt: |
+            หัวข้อและเนื้อหาของแต่ละ issue คืองานที่คุณต้องทำใน repo นี้
+            - ทำตามคำขอใน issue ให้ครบถ้วน
+            - ถ้ามีการแก้โค้ด ให้สร้าง branch ใหม่แล้วเปิด Pull Request พร้อมอธิบายสิ่งที่เปลี่ยนเป็นภาษาไทย
+            - ตอบผลการดำเนินงานเป็นคอมเมนต์ภาษาไทยใน issue นี้ และแนบลิงก์ PR (ถ้ามี)
+            - ถ้างานไม่ชัดเจน ให้ถามกลับในคอมเมนต์โดยไม่แก้โค้ด
