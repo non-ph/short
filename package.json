@@ -1,0 +1,15 @@
+{
+  "name": "mini-url-shortener",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "URL shortener ที่เน้นให้โค้ดสั้นที่สุด (auto-increment + base36/base62) ไม่มี dependency",
+  "engines": {
+    "node": ">=23.4"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test test/"
+  }
+}

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ตัวย่อลิงก์ — สร้างลิงก์สั้นที่สุด</title>
+<meta name="description" content="URL shortener ตัวเอง โค้ดสั้นสุดแบบ auto-increment">
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='26'>🔗</text></svg>">
+</head>
+<body>
+<main>
+  <header>
+    <h1>🔗 ตัวย่อลิงก์</h1>
+    <p class="sub" id="summary">กำลังโหลด…</p>
+  </header>
+
+  <form id="form" autocomplete="off">
+    <label>
+      <span>ลิงก์ยาวที่ต้องการย่อ</span>
+      <input id="url" name="url" type="text" inputmode="url" spellcheck="false"
+             placeholder="https://drive.google.com/drive/folders/1EB8CCifq0..." required>
+    </label>
+
+    <details>
+      <summary>ตัวเลือกย่อให้สั้นลงอีก</summary>
+      <div class="grid">
+        <label>
+          <span>กำหนดโค้ดเอง <em>(สั้นสุด = 1 ตัวอักษร)</em></span>
+          <input id="code" name="code" type="text" spellcheck="false" placeholder="d">
+        </label>
+        <label>
+          <span>หมดอายุ</span>
+          <select id="expiresIn" name="expiresIn">
+            <option value="0" selected>ไม่หมดอายุ</option>
+            <option value="3600">1 ชั่วโมง</option>
+            <option value="86400">1 วัน</option>
+            <option value="604800">7 วัน</option>
+            <option value="2592000">30 วัน</option>
+          </select>
+        </label>
+        <label>
+          <span>จำกัดจำนวนครั้งที่จะกด</span>
+          <input id="maxClicks" name="maxClicks" type="number" min="1" placeholder="ไม่จำกัด">
+        </label>
+        <label>
+          <span>โน้ต</span>
+          <input id="note" name="note" type="text" placeholder="โฟลเดอร์รูปงานแต่ง">
+        </label>
+      </div>
+    </details>
+
+    <button type="submit">ย่อลิงก์</button>
+    <p id="error" class="error" role="alert" hidden></p>
+  </form>
+
+  <section id="result" class="result" hidden>
+    <div class="line"><span class="k">ลิงก์สั้น</span>
+      <a id="shortUrl" class="big" target="_blank" rel="noopener"></a>
+      <button type="button" id="copy" class="ghost">คัดลอก</button>
+    </div>
+    <div class="line"><span class="k">ยาว</span><span id="len"></span></div>
+    <div class="line"><span class="k">ต้นทาง</span><span id="origin" class="dim small"></span></div>
+  </section>
+
+  <section class="links">
+    <div class="linksHead">
+      <h2>ลิงก์ทั้งหมด</h2>
+      <div class="tools">
+        <input id="search" type="search" placeholder="ค้นหา…">
+        <input id="token" type="password" placeholder="ADMIN_TOKEN (ถ้ามี)" spellcheck="false">
+      </div>
+    </div>
+    <table>
+      <thead><tr><th>ลิงก์สั้น</th><th>โน้ต / ต้นทาง</th><th class="num">กด</th><th></th></tr></thead>
+      <tbody id="rows"><tr><td colspan="4" class="dim">กำลังโหลด…</td></tr></tbody>
+    </table>
+  </section>
+
+  <footer>
+    <p>API: <code>POST /api/shorten</code> · <code>{ "url": "https://…", "code": "d", "expiresIn": 3600, "maxClicks": 10 }</code></p>
+  </footer>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>

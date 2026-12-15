@@ -1,0 +1,20 @@
+# ตัวอย่าง Caddyfile — นำไปวางที่ /etc/caddy/Caddyfile แล้วสั่ง:  sudo systemctl reload caddy
+# Caddy จะต่อทะเบียน HTTPS (Let's Encrypt) ให้เองอัตโนมัติ ขอแค่ชี้ DNS A record มาที่ IP เครื่องนี้
+
+# วิธีที่ 1 — โดเมนจริงของคุณ (แนะนำ อ่านง่าย จำง่าย)
+s.my.id {
+	encode gzip
+	# X-Forwarded-For / X-Forwarded-Proto Caddy ใส่ให้อัตโนมัติ
+	reverse_proxy 127.0.0.1:8787
+}
+
+# วิธีที่ 2 — จับโดเมนสั้นหลายตัวไว้ใช้สลับในอนาคต (โค้ดรองรับอยู่แล้ว ห้ามมี path ใน BASE_URL)
+# go.in.th {
+# 	encode gzip
+# 	reverse_proxy 127.0.0.1:8787
+# }
+
+# ทางเลือก: ย่อทุก path ของโดเมนใหญ่ที่มีอยู่แล้วให้ไปเข้าตัวย่อลิงก์
+# www.example.com {
+# 	redir https://s.my.id{uri} 301
+# }

@@ -1,0 +1,32 @@
+# วางที่ /etc/systemd/system/short.service แล้วรัน:
+#   sudo systemctl daemon-reload
+#   sudo systemctl enable --now short
+# ดู log:  journalctl -u short -f
+
+[Unit]
+Description=URL shortener (mini)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/url-shortener
+ExecStart=/usr/bin/node /opt/url-shortener/server.js
+# อ่าน PORT / BASE_URL / ADMIN_TOKEN ฯลฯ จากไฟล์ .env
+EnvironmentFile=-/opt/url-shortener/.env
+Restart=always
+RestartSec=3
+
+# ตัดกำลังเบา ๆ ให้ SQLite เขียนลงดิสก์จบ
+TimeoutStopSec=10
+
+# hardening เบื้องต้น
+NoNewPrivileges=true
+ProtectSystem=full
+ProtectHome=true
+ReadWritePaths=/opt/url-shortener/data
+User=www-data
+Group=www-data
+
+[Install]
+WantedBy=multi-user.target
